@@ -1,6 +1,6 @@
 # Base de contexto: clasificación de referencias
 
-Revisión de los 18 documentos de `Context_Baseline/` (14 dic. 2026). Para cada uno se comprobó en el PDF el título, la versión y el resumen, y se clasificó según lo que aporta al marco GEM, ya acotado a archivos de contexto y skills.
+Revisión de los 18 artículos de la base (14 dic. 2026): originales en `Papers_PDF/` y versión en Markdown en `Context_Baseline/Markdown/`. Para cada uno se comprobó en el PDF el título, la versión y el resumen, y se clasificó según lo que aporta al marco GEM, ya acotado a archivos de contexto y skills.
 
 ## Categorías
 
@@ -185,7 +185,7 @@ Documentos de la base que la propuesta todavía no cita: Agent Skills in the Wil
 
 ## Huecos de la base
 
-Referencias citadas en la propuesta que aún no están en `Context_Baseline/`, por fase:
+Referencias citadas en la propuesta que aún no están en la base, por fase:
 
 - **Mejora (la fase más débil de la base):** Meta-Harness, EvoSkill, CoEvoSkills, Meta Context Engineering. Se necesitan para definir la línea base autónoma C5.
 - **Evaluación en CI:** AEVAL, ACES, SkillTester.

@@ -8,12 +8,15 @@ Punto de entrada al contexto de la investigación. Dice qué hay, en qué orden 
 
 ```
 Agent_Tools_Workshop/
-├── CONTEXT_INDEX.md                    ← este índice (nivel 0)
 ├── Propuesta de investigación … .md    ← la propuesta (nivel 1)
-└── Context_Baseline/
-    ├── Clasificacion de referencias.md ← fichas y matriz de referencias (nivel 2)
-    └── *.pdf                           ← 18 artículos fuente (nivel 3)
+├── Context_Baseline/                   ← contexto de la investigación
+│   ├── CONTEXT_INDEX.md                ← este índice (nivel 0)
+│   ├── Clasificacion de referencias.md ← fichas y matriz de referencias (nivel 2)
+│   └── Markdown/*.md                   ← 18 artículos en Markdown (nivel 3)
+└── Papers_PDF/*.pdf                    ← 18 artículos originales, fuera del contexto (verificación)
 ```
+
+Las rutas de este índice son relativas a la raíz del repositorio. `Papers_PDF/` no forma parte del contexto de lectura: se abre solo para verificar.
 
 ## Niveles y autoridad
 
@@ -21,12 +24,13 @@ Cada nivel responde una pregunta distinta. Cuando dos niveles se contradicen en 
 
 | Nivel | Archivo | Responde | Autoridad sobre |
 | --- | --- | --- | --- |
-| 0 | `CONTEXT_INDEX.md` | ¿Qué hay y por dónde empiezo? | La estructura del contexto y las reglas de uso |
+| 0 | `Context_Baseline/CONTEXT_INDEX.md` | ¿Qué hay y por dónde empiezo? | La estructura del contexto y las reglas de uso |
 | 1 | `Propuesta de investigación … .md` | ¿Qué se investiga y qué está decidido? | Alcance, preguntas, hipótesis, objetivos y diseño del marco |
 | 2 | `Context_Baseline/Clasificacion de referencias.md` | ¿Qué dice cada fuente y para qué sirve? | La categoría y el uso de cada referencia |
-| 3 | `Context_Baseline/*.pdf` | ¿Qué dice exactamente el autor? | Cifras, citas textuales, títulos y versiones |
+| 3 | `Context_Baseline/Markdown/*.md` | ¿Qué dice el autor? | El contenido de los artículos, para leerlos y buscar en ellos |
+| — | `Papers_PDF/*.pdf` | ¿Qué dice exactamente la versión publicada? | Cifras, tablas, citas textuales, títulos y versiones |
 
-Regla principal: **toda cifra o afirmación atribuida a un artículo se toma del PDF (nivel 3)**, no de la propuesta ni de la ficha. La versión del PDF (por ejemplo, arXiv v2) es la que se cita.
+Regla principal: **toda cifra o afirmación atribuida a un artículo se toma del artículo (nivel 3)**, no de la propuesta ni de la ficha. Antes de llevar una cifra, una tabla o una cita textual a la propuesta, compruébala en el PDF, porque la conversión a Markdown puede alterar tablas y números. La versión del PDF (por ejemplo, arXiv v2) es la que se cita.
 
 ## Cómo leerlo
 
@@ -43,7 +47,7 @@ Primero lee este índice. Después lee, de la propuesta, el *Resumen*, el *Plant
 | Diseñar los experimentos y las métricas | 2, 7 | Diseño experimental |
 | Diseñar el proponente de mejoras o las líneas base C4 y C5 | 8 | Arquitectura (proponente), Diseño experimental |
 
-En cada categoría, abre primero la ficha del documento en `Clasificacion de referencias.md`. Ve al PDF solo cuando necesites una cifra, una cita o un detalle de método.
+En cada categoría, abre primero la ficha del documento en `Clasificacion de referencias.md`. Ve al artículo en `Markdown/` cuando necesites un detalle de método o de resultados, y al PDF cuando vayas a citar una cifra o un texto.
 
 ## Categorías de contexto
 
@@ -117,12 +121,12 @@ Las decisiones de la propuesta que condicionan cómo se usa todo el contexto:
 
 - Cita la fuente primaria de cada dato. Por ejemplo, el 26,1% de skills vulnerables es de Liu et al. (2601.10338), no de las revisiones que lo repiten.
 - Indica la versión del artículo y si está revisado por pares. La mayoría de la base son preprints de 2026.
-- No tomes cifras de los resúmenes de la propuesta; compruébalas en el PDF.
+- No tomes cifras de los resúmenes de la propuesta; compruébalas en el artículo y, si vas a citarlas, en el PDF.
 - Un documento de una categoría puede servir a otra. La matriz de `Clasificacion de referencias.md` marca los usos secundarios.
 
 ## Cómo añadir un documento
 
-1. Guarda el PDF en `Context_Baseline/` con un nombre corto, sin saltos de línea ni dos puntos.
+1. Guarda el PDF en `Papers_PDF/` y su versión en Markdown en `Context_Baseline/Markdown/`, con el mismo nombre corto, sin saltos de línea ni dos puntos.
 2. Añade su ficha en `Clasificacion de referencias.md`: referencia completa con versión, propósito, hallazgos y uso en GEM.
 3. Márcalo en la matriz con su categoría principal y las secundarias.
 4. Agrégalo a su categoría en este índice y actualiza la cobertura si cambia.
@@ -132,4 +136,4 @@ Las decisiones de la propuesta que condicionan cómo se usa todo el contexto:
 
 - Actualizar en la propuesta las cifras desactualizadas y las referencias ya publicadas. La lista está en *Contraste con la propuesta*, en `Clasificacion de referencias.md`.
 - Completar la categoría 8 y las coberturas parciales de 4, 5 y 7. La lista está en *Huecos de la base*, en `Clasificacion de referencias.md`.
-- Renombrar los tres PDFs cuyo nombre tiene saltos de línea (SkillReducer, Why Static Skill Inconsistencies, What Prompts Don't Say).
+- Renombrar los tres artículos cuyo nombre tiene saltos de línea o dos puntos (SkillReducer, Why Static Skill Inconsistencies, What Prompts Don't Say), tanto el PDF como el Markdown.
